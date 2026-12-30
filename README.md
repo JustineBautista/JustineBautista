@@ -8,7 +8,13 @@
 
 <img src="assets/stack.svg" width="100%" alt="HTML, CSS, JavaScript, PHP, Bootstrap, MySQL, Flutter, Dart, Python, Java, C++, C#, Arduino, Raspberry Pi, Git, GitHub, VS Code, Visual Studio"/>
 
-<img src="assets/projects.svg" width="100%" alt="CalmWatch, VisionLink, LEVEL UP, POS and Inventory, MyPortfolio, Manna Cafe"/>
+<!-- projects:start -->
+<p align="center">
+<a href="https://github.com/JustineBautista/CalmWatch"><img src="assets/card-1.svg" width="62.4%" alt="CalmWatch"/></a><a href="https://github.com/JustineBautista/VisionLink"><img src="assets/card-2.svg" width="37.6%" alt="VisionLink"/></a>
+<a href="https://github.com/JustineBautista/LevelUp"><img src="assets/card-3.svg" width="37.6%" alt="LEVEL UP"/></a><a href="https://github.com/JustineBautista?tab=repositories"><img src="assets/card-4.svg" width="62.4%" alt="POS &amp; Inventory"/></a>
+<a href="https://github.com/JustineBautista/MyPortfolio"><img src="assets/card-5.svg" width="50.0%" alt="MyPortfolio"/></a><a href="https://github.com/JustineBautista/MannaCafe"><img src="assets/card-6.svg" width="50.0%" alt="Manna Cafe"/></a>
+</p>
+<!-- projects:end -->
 
 <p align="center"><img src="https://streak-stats.demolab.com?user=JustineBautista&theme=transparent&hide_border=true&ring=6366F1&fire=22D3EE&currStreakLabel=6366F1" alt="GitHub streak"/></p>
 
