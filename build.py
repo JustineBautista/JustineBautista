@@ -9,6 +9,43 @@ FONT = "Inter, Segoe UI, DejaVu Sans, Arial, sans-serif"
 ROWS = [(615, 367), (367, 615), (491, 491)]
 
 projects = json.loads(Path("projects.json").read_text(encoding="utf-8"))
+
+def short(value, limit):
+    return value if len(value) <= limit else value[:limit - 1].rstrip() + "…"
+
+
+def tagged_repos():
+    """Cards for public repos with the "showcase" topic that are not in projects.json."""
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if not owner:
+        return []
+    listed = {p.get("repo", "").rstrip("/").lower() for p in projects}
+    headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+    colors = ["#f472b6", "#c084fc", "#4ade80", "#fb923c", "#60a5fa", "#facc15"]
+    found, page = [], 1
+    while True:
+        url = f"https://api.github.com/users/{owner}/repos?type=owner&sort=created&direction=asc&per_page=100&page={page}"
+        with urlopen(Request(url, headers=headers), timeout=30) as res:
+            batch = json.load(res)
+        for r in batch:
+            topics = r.get("topics") or []
+            if "showcase" not in topics or r["html_url"].lower() in listed:
+                continue
+            tech = [t for t in topics if t != "showcase"] or [r.get("language") or "Project"]
+            found.append({
+                "name": short(r["name"].replace("-", " ").replace("_", " "), 20),
+                "status": "Project",
+                "description": short(r.get("description") or "No description yet", 40),
+                "tech": [short("  /  ".join(tech[:3]), 36)],
+                "color": colors[(len(projects) + len(found)) % len(colors)],
+                "repo": r["html_url"],
+            })
+        if len(batch) < 100:
+            return found
+        page += 1
+
+
+projects += tagged_repos()
 count = len(projects)
 
 
