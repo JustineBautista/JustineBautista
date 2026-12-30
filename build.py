@@ -52,21 +52,37 @@ def card(p, left, top, width):
             + text(left + width - 30 + (1 if width % 2 else 0), top + 44, 20, "#52525b", "", anchor="end"))
 
 
-cards = []
+# One SVG per card, because GitHub cannot put links inside a single image.
+style = Path("assets/stack.svg").read_text(encoding="utf-8")
+defs = style[:style.index("</style>") + len("</style>")]
+defs = defs[defs.index("<defs>"):]
+all_repos = "https://github.com/JustineBautista?tab=repositories"
+links = []
 for i in range(0, count, 2):
-    row, pair = i // 2, projects[i:i + 2]
-    widths = ROWS[row % 3] if len(pair) == 2 else (999,)
-    left = 0
-    for p, w in zip(pair, widths):
-        cards.append(card(p, left, row * 206, w))
-        left += w + 17
+    pair = projects[i:i + 2]
+    widths = ROWS[(i // 2) % 3] if len(pair) == 2 else (999,)
+    row = ""
+    for n, (p, w) in enumerate(zip(pair, widths)):
+        # Each image includes half of the 16px gap, so a row adds up to 1000.
+        if len(pair) == 1:
+            left, size = 0, 1000
+        else:
+            size = w + 9
+            left = 0 if n == 0 else 8
+        name = f"card-{i + n + 1}.svg"
+        Path("assets", name).write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="206" viewBox="0 0 {size} 206">'
+            + card(p, left, 0, w) + "</svg>", encoding="utf-8")
+        url = escape(p.get("repo") or all_repos)
+        alt = escape(p["name"])
+        row += f'<a href="{url}"><img src="assets/{name}" width="{size / 10}%" alt="{alt}"/></a>'
+    links.append(row)
 
-height = max(1, (count + 1) // 2) * 206 - 16
-svg = Path("assets/projects.svg")
-old = svg.read_text(encoding="utf-8")
-head = old[:old.index("</style>") + len("</style>")]
-head = re.sub(r'height="\d+" viewBox="0 0 1000 \d+"', f'height="{height}" viewBox="0 0 1000 {height}"', head)
-svg.write_text(head + "".join(cards) + "</svg>", encoding="utf-8")
+readme = Path("README.md")
+block = '<!-- projects:start -->\n<p align="center">\n' + "\n".join(links) + "\n</p>\n<!-- projects:end -->"
+r = readme.read_text(encoding="utf-8")
+r = re.sub(r"<!-- projects:start -->.*?<!-- projects:end -->", lambda m: block, r, flags=re.S)
+readme.write_text(r, encoding="utf-8")
 
 hero = Path("assets/hero.svg")
 h = hero.read_text(encoding="utf-8")
@@ -77,9 +93,4 @@ h = re.sub(r'<text x="\d+" y="(258|278)"( [^>]*font-size="15")',
 h = h.replace(">PROJECTS<", ">REPOSITORIES<")
 hero.write_text(h, encoding="utf-8")
 
-readme = Path("README.md")
-names = escape(", ".join(p["name"].replace("&", "and") for p in projects))
-r = readme.read_text(encoding="utf-8")
-r = re.sub(r'(src="assets/projects\.svg"[^>]*alt=")[^"]*', lambda m: m[1] + names, r)
-readme.write_text(r, encoding="utf-8")
 print(f"Built {count} project cards")
