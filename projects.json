@@ -8,7 +8,8 @@
       "Flutter",
       "Firebase"
     ],
-    "color": "#f472b6"
+    "color": "#f472b6",
+    "repo": "https://github.com/JustineBautista/CalmWatch"
   },
   {
     "name": "VisionLink",
@@ -18,7 +19,8 @@
       "Flutter",
       "Raspberry Pi"
     ],
-    "color": "#c084fc"
+    "color": "#c084fc",
+    "repo": "https://github.com/JustineBautista/VisionLink"
   },
   {
     "name": "LEVEL UP",
@@ -29,7 +31,8 @@
       "MySQL",
       "JavaScript"
     ],
-    "color": "#4ade80"
+    "color": "#4ade80",
+    "repo": "https://github.com/JustineBautista/LevelUp"
   },
   {
     "name": "POS & Inventory",
@@ -39,7 +42,8 @@
       "VB.NET",
       "MySQL"
     ],
-    "color": "#fb923c"
+    "color": "#fb923c",
+    "repo": ""
   },
   {
     "name": "MyPortfolio",
@@ -48,7 +52,8 @@
     "tech": [
       "Web"
     ],
-    "color": "#60a5fa"
+    "color": "#60a5fa",
+    "repo": "https://github.com/JustineBautista/MyPortfolio"
   },
   {
     "name": "Manna Cafe",
@@ -57,6 +62,7 @@
     "tech": [
       "Web"
     ],
-    "color": "#facc15"
+    "color": "#facc15",
+    "repo": "https://github.com/JustineBautista/MannaCafe"
   }
 ]
